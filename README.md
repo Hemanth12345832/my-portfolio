@@ -9,10 +9,10 @@ You can view the live portfolio here: [Hemanth Yadav Portfolio](https://hemanth-
 This is a modern, single-page portfolio designed to showcase my skills, projects, and passion for building AI-powered web applications. The website features a dynamic premium design with smooth micro-animations, glassmorphism UI elements, responsive layouts, and spring-physics inspired transitions.
 
 ## 🛠️ Tech Stack & Tools
-- **Frontend:** HTML5, CSS3, JavaScript
-- **Backend/Services:** Firebase, SQL
-- **AI Integrations:** Gemini API
-- **Tools:** GitHub, Git
+- **Languages:** Python, JavaScript, HTML5, CSS3
+- **Frameworks & Backend:** React.js, Express.js, FastAPI, REST APIs
+- **Tools & Platforms:** Git, Firebase, Supabase, Vercel
+- **Core Skills:** API integration, database integration, responsive design, frontend development, backend workflows
 
 ## 📂 Features
 - **Hero Section:** Dynamic typing text, smooth animations, and direct links to projects and resume downloads.
@@ -33,5 +33,5 @@ This is a modern, single-page portfolio designed to showcase my skills, projects
 
 ## 📬 Contact
 I’m actively seeking internship opportunities and jobs in Web Development and AI! 
-- **Email:** hemanthyadav4343@gmail.com
+- **Email:** hemanthyadav6288@gmail.com
 - **LinkedIn:** [Hemanth Yadav](https://www.linkedin.com/in/hemanth-yadav-393b6b266/)

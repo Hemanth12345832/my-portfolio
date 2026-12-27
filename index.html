@@ -386,6 +386,23 @@
             font-weight: 600;
         }
 
+        .skills-group {
+            margin-bottom: 1.4rem;
+        }
+
+        .skills-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .skills-group-title {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.7rem;
+        }
+
         .skills-container {
             display: flex;
             flex-wrap: wrap;
@@ -425,9 +442,13 @@
             display: grid;
             grid-template-columns: 1fr 1.3fr;
             max-width: 1000px;
-            margin: 0 auto;
+            margin: 0 auto 3rem;
             position: relative;
             backdrop-filter: blur(20px);
+        }
+
+        .project-card:last-of-type {
+            margin-bottom: 0;
         }
 
         .project-card::before {
@@ -838,7 +859,7 @@
                     <a href="#projects" class="btn btn-outline">
                         View Projects
                     </a>
-                    <a href="resume.pdf" download class="btn btn-outline" style="border-color: var(--accent-color); color: var(--text-primary);">
+                    <a href="resume.pdf" download="Hemanth_Yadav_Resume.pdf" class="btn btn-outline" style="border-color: var(--accent-color); color: var(--text-primary);">
                         <i class="fas fa-download"></i> Download Resume
                     </a>
                 </div>
@@ -872,16 +893,42 @@
 
                 <div class="skills-wrapper reveal">
                     <h3>Tech Stack & Tools</h3>
-                    <div class="skills-container">
-                        <div class="skill-tag"><i class="fab fa-html5" style="color: #E34F26;"></i> HTML & CSS</div>
-                        <div class="skill-tag"><i class="fab fa-js" style="color: #F7DF1E;"></i> JavaScript</div>
-                        <div class="skill-tag"><i class="fab fa-react" style="color: #61DAFB;"></i> Modern Frameworks
+                    <div class="skills-group">
+                        <div class="skills-group-title">Languages</div>
+                        <div class="skills-container">
+                            <div class="skill-tag"><i class="fab fa-python" style="color: #3776AB;"></i> Python</div>
+                            <div class="skill-tag"><i class="fab fa-js" style="color: #F7DF1E;"></i> JavaScript</div>
+                            <div class="skill-tag"><i class="fab fa-html5" style="color: #E34F26;"></i> HTML5</div>
+                            <div class="skill-tag"><i class="fab fa-css3-alt" style="color: #1572B6;"></i> CSS3</div>
                         </div>
-                        <div class="skill-tag"><i class="fas fa-fire" style="color: #FFA000;"></i> Firebase</div>
-                        <div class="skill-tag"><i class="fas fa-database" style="color: #00758F;"></i> SQL</div>
-                        <div class="skill-tag"><i class="fas fa-brain" style="color: var(--accent-color);"></i> Gemini
-                            API</div>
-                        <div class="skill-tag"><i class="fab fa-github"></i> GitHub</div>
+                    </div>
+                    <div class="skills-group">
+                        <div class="skills-group-title">Frameworks & Backend</div>
+                        <div class="skills-container">
+                            <div class="skill-tag"><i class="fab fa-react" style="color: #61DAFB;"></i> React.js</div>
+                            <div class="skill-tag"><i class="fab fa-node-js" style="color: #68A063;"></i> Express.js</div>
+                            <div class="skill-tag"><i class="fas fa-bolt" style="color: #009688;"></i> FastAPI</div>
+                            <div class="skill-tag"><i class="fas fa-plug" style="color: var(--accent-color);"></i> REST APIs</div>
+                        </div>
+                    </div>
+                    <div class="skills-group">
+                        <div class="skills-group-title">Tools & Platforms</div>
+                        <div class="skills-container">
+                            <div class="skill-tag"><i class="fab fa-git-alt" style="color: #F05032;"></i> Git</div>
+                            <div class="skill-tag"><i class="fas fa-fire" style="color: #FFA000;"></i> Firebase</div>
+                            <div class="skill-tag"><i class="fas fa-database" style="color: #3ECF8E;"></i> Supabase</div>
+                            <div class="skill-tag"><i class="fas fa-triangle-exclamation" style="color: #f8fafc; font-size: 0.75rem;"></i> Vercel</div>
+                        </div>
+                    </div>
+                    <div class="skills-group">
+                        <div class="skills-group-title">Core Skills</div>
+                        <div class="skills-container">
+                            <div class="skill-tag"><i class="fas fa-network-wired" style="color: var(--accent-color);"></i> API Integration</div>
+                            <div class="skill-tag"><i class="fas fa-server" style="color: #818cf8;"></i> Database Integration</div>
+                            <div class="skill-tag"><i class="fas fa-mobile-alt" style="color: #38bdf8;"></i> Responsive Design</div>
+                            <div class="skill-tag"><i class="fas fa-laptop-code" style="color: #a78bfa;"></i> Frontend Development</div>
+                            <div class="skill-tag"><i class="fas fa-cogs" style="color: #94a3b8;"></i> Backend Workflows</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -931,24 +978,54 @@
                             style="padding: 10px 20px; font-size: 0.9rem;">
                             <i class="fas fa-external-link-alt"></i> Live Demo
                         </a>
-                        <button
-                            onclick="document.getElementById('video-modal').style.display='flex'; document.getElementById('demo-vid').play();"
-                            class="btn btn-outline"
-                            style="padding: 10px 20px; font-size: 0.9rem; border-color: #ff4b4b; color: #ff4b4b;">
-                            <i class="fas fa-play-circle"></i> Demo Video
-                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card reveal">
+                <!-- Image Area / Brand Card -->
+                <div class="project-image-container" style="background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.14), #050505 70%);">
+                    <div class="app-mockup" style="background: rgba(24, 24, 27, 0.85);">
+                        <div class="app-icon" style="color: var(--accent-color); background: rgba(56, 189, 248, 0.12);">
+                            <i class="fas fa-microphone-lines"></i>
+                        </div>
+                        <h4 style="font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.3rem;">PrepPulse</h4>
+                        <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-color); letter-spacing: 1px; text-transform: uppercase;">AI Interview Prep</p>
+                    </div>
+                </div>
+
+                <!-- Content Area -->
+                <div class="project-content">
+                    <h3 class="project-title">PrepPulse</h3>
+                    <div class="project-subtitle">AI-Powered Interview Preparation Platform</div>
+                    <p class="project-desc">
+                        A resume-based interview preparation platform offering personalized text and AI video interviews to help candidates practice effectively.
+                    </p>
+
+                    <ul class="feature-list">
+                        <li><strong>Personalized Interviews:</strong> Built a resume-based interview practice platform with personalized text and AI video interviews.</li>
+                        <li><strong>Groq AI Evaluation:</strong> Uses Groq-powered question generation and answer evaluation with a structured five-dimension scoring rubric.</li>
+                    </ul>
+
+                    <div class="project-tags">
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">FastAPI</span>
+                        <span class="project-tag">Groq API (LLM)</span>
+                        <span class="project-tag">Beyond Presence API</span>
+                        <span class="project-tag">Supabase</span>
+                        <span class="project-tag">JavaScript</span>
+                        <span class="project-tag">Vercel</span>
                     </div>
 
-                    <!-- Video Modal -->
-                    <div id="video-modal"
-                        style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.9); z-index: 9999; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box;">
-                        <span
-                            onclick="document.getElementById('video-modal').style.display='none'; document.getElementById('demo-vid').pause();"
-                            style="position: absolute; top: 20px; right: 30px; font-size: 40px; color: white; cursor: pointer; z-index: 10000; line-height: 1;">&times;</span>
-                        <video id="demo-vid" controls style="max-width: 100%; max-height: 90vh; border-radius: 8px;"
-                            onended="document.getElementById('video-modal').style.display='none';">
-                            <source src="ai resume builder .mp4" type="video/mp4">
-                        </video>
+                    <div class="project-links">
+                        <a href="https://github.com/Hemanth12345832/AI-INTERVIEW" target="_blank"
+                            class="btn btn-outline" style="padding: 10px 20px; font-size: 0.9rem;">
+                            <i class="fab fa-github"></i> View Code
+                        </a>
+                        <a href="https://preppulse-wheat.vercel.app/" target="_blank" class="btn btn-primary"
+                            style="padding: 10px 20px; font-size: 0.9rem;">
+                            <i class="fas fa-external-link-alt"></i> Live Demo
+                        </a>
                     </div>
                 </div>
             </div>
@@ -963,7 +1040,7 @@
             </p>
 
             <div class="contact-links reveal">
-                <a href="mailto:hemanthyadav4343@gmail.com" class="contact-item">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hemanthyadav6288@gmail.com" target="_blank" rel="noopener noreferrer" class="contact-item">
                     <i class="fas fa-envelope contact-icon"></i>
                     <div class="contact-label">Email Me</div>
                 </a>
