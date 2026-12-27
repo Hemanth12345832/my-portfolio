@@ -18,20 +18,104 @@
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+    <!-- Prevent flash of wrong theme -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                document.documentElement.setAttribute('data-theme', savedTheme === 'light' ? 'light' : 'dark');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+
     <style>
         /* --- Design Tokens & Variables --- */
         :root {
             --bg-color: #09090b;
+            --bg-glow-1: rgba(56, 189, 248, 0.03);
+            --bg-glow-2: rgba(129, 140, 248, 0.03);
+            --header-bg: rgba(5, 5, 5, 0.8);
+            --header-border: rgba(255, 255, 255, 0.05);
             --surface-color: rgba(24, 24, 27, 0.6);
             --surface-border: rgba(255, 255, 255, 0.08);
             --primary-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
             --accent-color: #38bdf8;
+            --accent-soft-bg: rgba(56, 189, 248, 0.1);
+            --accent-soft-border: rgba(56, 189, 248, 0.2);
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
+            --heading-gradient: linear-gradient(to right, #fff, #94a3b8);
+            --btn-primary-bg: var(--text-primary);
+            --btn-primary-color: #000;
+            --btn-primary-hover-bg: #fff;
+            --btn-primary-shadow: 0 4px 14px 0 rgba(255, 255, 255, 0.1);
+            --btn-primary-hover-shadow: 0 8px 24px rgba(255, 255, 255, 0.2);
+            --btn-outline-bg: rgba(255, 255, 255, 0.03);
+            --btn-outline-hover-bg: rgba(255, 255, 255, 0.08);
+            --btn-outline-border-hover: rgba(255, 255, 255, 0.2);
+            --profile-img-bg: #0f1014;
+            --profile-border: rgba(255, 255, 255, 0.1);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            --card-hover-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 30px rgba(56, 189, 248, 0.1);
+            --project-img-bg: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.14), #050505 70%);
+            --mockup-bg: rgba(24, 24, 27, 0.85);
+            --mockup-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            --tag-bg: rgba(255, 255, 255, 0.03);
+            --tag-border: rgba(255, 255, 255, 0.08);
+            --tag-hover-bg: rgba(255, 255, 255, 0.08);
+            --contact-hover-bg: rgba(255, 255, 255, 0.05);
+            --contact-border-gradient: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), transparent);
+            --selection-bg: rgba(56, 189, 248, 0.2);
+            --vercel-icon-color: #f8fafc;
+            --footer-border: rgba(255, 255, 255, 0.05);
+            --glow-opacity: 0.15;
             --font-main: 'Inter', sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
             --transition-spring: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
             --transition-smooth: all 0.3s ease;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f4f6fb;
+            --bg-glow-1: rgba(2, 132, 199, 0.08);
+            --bg-glow-2: rgba(79, 70, 229, 0.08);
+            --header-bg: rgba(244, 246, 251, 0.85);
+            --header-border: rgba(15, 23, 42, 0.08);
+            --surface-color: rgba(255, 255, 255, 0.84);
+            --surface-border: rgba(15, 23, 42, 0.1);
+            --primary-gradient: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+            --accent-color: #0284c7;
+            --accent-soft-bg: rgba(2, 132, 199, 0.1);
+            --accent-soft-border: rgba(2, 132, 199, 0.26);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --heading-gradient: linear-gradient(to right, #0f172a, #475569);
+            --btn-primary-bg: #0f172a;
+            --btn-primary-color: #f8fafc;
+            --btn-primary-hover-bg: #1e293b;
+            --btn-primary-shadow: 0 4px 14px 0 rgba(15, 23, 42, 0.15);
+            --btn-primary-hover-shadow: 0 8px 24px rgba(15, 23, 42, 0.24);
+            --btn-outline-bg: rgba(255, 255, 255, 0.72);
+            --btn-outline-hover-bg: rgba(15, 23, 42, 0.05);
+            --btn-outline-border-hover: rgba(15, 23, 42, 0.25);
+            --profile-img-bg: #e2e8f0;
+            --profile-border: rgba(15, 23, 42, 0.1);
+            --card-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+            --card-hover-shadow: 0 24px 48px rgba(15, 23, 42, 0.12), 0 0 24px rgba(2, 132, 199, 0.1);
+            --project-img-bg: radial-gradient(circle at 50% 40%, rgba(2, 132, 199, 0.11), #eaf0f8 75%);
+            --mockup-bg: rgba(255, 255, 255, 0.94);
+            --mockup-shadow: 0 10px 26px rgba(15, 23, 42, 0.09);
+            --tag-bg: rgba(255, 255, 255, 0.85);
+            --tag-border: rgba(15, 23, 42, 0.1);
+            --tag-hover-bg: #ffffff;
+            --contact-hover-bg: #ffffff;
+            --contact-border-gradient: linear-gradient(to bottom, rgba(2, 132, 199, 0.28), transparent);
+            --selection-bg: rgba(2, 132, 199, 0.18);
+            --vercel-icon-color: #0f172a;
+            --footer-border: rgba(15, 23, 42, 0.08);
+            --glow-opacity: 0.12;
         }
 
         /* --- Reset & Global Styles --- */
@@ -52,9 +136,10 @@
             line-height: 1.7;
             overflow-x: hidden;
             background-image:
-                radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.03), transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.03), transparent 25%);
+                radial-gradient(circle at 15% 50%, var(--bg-glow-1), transparent 25%),
+                radial-gradient(circle at 85% 30%, var(--bg-glow-2), transparent 25%);
             background-attachment: fixed;
+            transition: background-color 0.35s ease, color 0.35s ease;
         }
 
         a {
@@ -63,7 +148,7 @@
         }
 
         ::selection {
-            background: rgba(56, 189, 248, 0.2);
+            background: var(--selection-bg);
             color: var(--text-primary);
         }
 
@@ -76,11 +161,49 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(5, 5, 5, 0.8);
+            background: var(--header-bg);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             z-index: 1000;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid var(--header-border);
+            transition: background-color 0.35s ease, border-color 0.35s ease;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .theme-toggle {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: 1px solid var(--surface-border);
+            background: var(--btn-outline-bg);
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .theme-toggle:hover {
+            background: var(--btn-outline-hover-bg);
+            border-color: var(--accent-soft-border);
+            color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .theme-toggle i {
+            transition: transform 0.35s ease;
+        }
+
+        .theme-toggle:hover i {
+            transform: rotate(20deg);
         }
 
         .logo {
@@ -143,7 +266,7 @@
             display: inline-block;
             align-self: center;
             letter-spacing: -1px;
-            background: linear-gradient(to right, #fff, #94a3b8);
+            background: var(--heading-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -179,29 +302,29 @@
         }
 
         .btn-primary {
-            background: var(--text-primary);
-            color: #000;
+            background: var(--btn-primary-bg);
+            color: var(--btn-primary-color);
             border: none;
-            box-shadow: 0 4px 14px 0 rgba(255, 255, 255, 0.1);
+            box-shadow: var(--btn-primary-shadow);
         }
 
         .btn-primary:hover {
             transform: translateY(-4px) scale(1.02);
-            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2);
-            background: #fff;
+            box-shadow: var(--btn-primary-hover-shadow);
+            background: var(--btn-primary-hover-bg);
         }
 
         .btn-outline {
-            background: rgba(255, 255, 255, 0.03);
+            background: var(--btn-outline-bg);
             color: var(--text-primary);
             border: 1px solid var(--surface-border);
             backdrop-filter: blur(10px);
         }
 
         .btn-outline:hover {
-            background: rgba(255, 255, 255, 0.08);
+            background: var(--btn-outline-hover-bg);
             transform: translateY(-4px) scale(1.02);
-            border-color: rgba(255, 255, 255, 0.2);
+            border-color: var(--btn-outline-border-hover);
         }
 
         /* --- Hero Section --- */
@@ -261,8 +384,9 @@
             height: 100%;
             object-fit: contain;
             border-radius: 20px;
-            border: 2px solid rgba(255, 255, 255, 0.1);
-            background-color: #0f1014;
+            border: 2px solid var(--profile-border);
+            background-color: var(--profile-img-bg);
+            transition: background-color 0.35s ease, border-color 0.35s ease;
         }
 
         @keyframes float {
@@ -287,10 +411,10 @@
             margin-bottom: 1.5rem;
             display: inline-block;
             text-transform: uppercase;
-            background: rgba(56, 189, 248, 0.1);
+            background: var(--accent-soft-bg);
             padding: 6px 14px;
             border-radius: 20px;
-            border: 1px solid rgba(56, 189, 248, 0.2);
+            border: 1px solid var(--accent-soft-border);
         }
 
         .name {
@@ -355,7 +479,7 @@
             background: var(--accent-color);
             filter: blur(180px);
             border-radius: 50%;
-            opacity: 0.15;
+            opacity: var(--glow-opacity);
             z-index: 0;
             top: 20%;
             right: 5%;
@@ -410,8 +534,8 @@
         }
 
         .skill-tag {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: var(--tag-bg);
+            border: 1px solid var(--tag-border);
             padding: 10px 20px;
             border-radius: 12px;
             font-size: 0.95rem;
@@ -425,11 +549,11 @@
         }
 
         .skill-tag:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.2);
+            background: var(--tag-hover-bg);
+            border-color: var(--btn-outline-border-hover);
             transform: translateY(-4px) scale(1.03);
             color: var(--text-primary);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            box-shadow: var(--card-shadow);
         }
 
         /* --- Projects Section --- */
@@ -445,6 +569,7 @@
             margin: 0 auto 3rem;
             position: relative;
             backdrop-filter: blur(20px);
+            box-shadow: var(--card-shadow);
         }
 
         .project-card:last-of-type {
@@ -473,18 +598,19 @@
 
         .project-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 30px rgba(56, 189, 248, 0.1);
+            box-shadow: var(--card-hover-shadow);
         }
 
         .project-image-container {
-            background: #030303;
+            background: var(--project-img-bg);
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 2rem;
+            padding: 2.5rem 2rem;
             position: relative;
             overflow: hidden;
             border-right: 1px solid var(--surface-border);
+            transition: background 0.35s ease, border-color 0.35s ease;
         }
 
         .project-image-container svg.bg-pattern {
@@ -496,32 +622,57 @@
         }
 
         .app-mockup {
-            background: var(--surface-color-light);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
+            background: var(--mockup-bg);
+            border: 1px solid var(--surface-border);
+            border-radius: 18px;
             padding: 2rem;
-            width: 80%;
+            width: 240px;
+            max-width: 85%;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             text-align: center;
             z-index: 1;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            transition: var(--transition-smooth);
+            box-shadow: var(--mockup-shadow);
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
         }
 
         .project-card:hover .app-mockup {
             transform: scale(1.05) rotate(-2deg);
+            border-color: var(--accent-soft-border);
+        }
+
+        .project-logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .app-mockup--image {
+            padding: 1.5rem;
+            background: #0a0c10;
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        [data-theme="light"] .app-mockup--image {
+            background: #0f172a;
+            border-color: rgba(15, 23, 42, 0.15);
         }
 
         .app-icon {
-            font-size: 3.5rem;
-            color: #ff4b4b;
-            /* Medical theme color */
+            font-size: 3rem;
+            color: var(--accent-color);
             margin-bottom: 1rem;
-            background: rgba(255, 75, 75, 0.1);
-            width: 80px;
-            height: 80px;
-            line-height: 80px;
+            background: var(--accent-soft-bg);
+            width: 78px;
+            height: 78px;
+            line-height: 78px;
             border-radius: 20px;
             display: inline-block;
+            transition: background-color 0.35s ease, color 0.35s ease;
         }
 
         .project-content {
@@ -589,9 +740,11 @@
             font-family: var(--font-mono);
             font-size: 0.85rem;
             color: var(--accent-color);
-            background: rgba(79, 172, 254, 0.1);
+            background: var(--accent-soft-bg);
+            border: 1px solid var(--accent-soft-border);
             padding: 6px 12px;
             border-radius: 6px;
+            transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
         }
 
         .project-links {
@@ -638,6 +791,7 @@
             min-width: 250px;
             position: relative;
             backdrop-filter: blur(20px);
+            box-shadow: var(--card-shadow);
             transition: var(--transition-spring);
         }
 
@@ -647,7 +801,7 @@
             inset: 0;
             border-radius: inherit;
             padding: 1px;
-            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), transparent);
+            background: var(--contact-border-gradient);
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
@@ -662,8 +816,8 @@
 
         .contact-item:hover {
             transform: translateY(-6px) scale(1.02);
-            background: rgba(255, 255, 255, 0.05);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            background: var(--contact-hover-bg);
+            box-shadow: var(--card-hover-shadow);
         }
 
         .contact-icon {
@@ -691,10 +845,11 @@
             text-align: center;
             padding: 2rem;
             background: var(--surface-color);
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid var(--footer-border);
             color: var(--text-secondary);
             font-size: 0.9rem;
             font-family: var(--font-mono);
+            transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
         }
 
         /* --- Animation Classes --- */
@@ -746,13 +901,13 @@
             }
 
             .project-image-container {
-                min-height: 250px;
+                min-height: 280px;
                 border-right: none;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                border-bottom: 1px solid var(--surface-border);
             }
 
             .app-mockup {
-                width: 60%;
+                width: 220px;
             }
         }
 
@@ -763,7 +918,7 @@
 
             /* Kept simple for one-file portfolio */
             header {
-                justify-content: center;
+                justify-content: space-between;
             }
 
             section {
@@ -807,7 +962,7 @@
             }
 
             .app-mockup {
-                width: 90%;
+                width: 200px;
             }
 
             .project-content {
@@ -827,14 +982,19 @@
     <!-- Navigation -->
     <header>
         <div class="logo">HY.</div>
-        <nav>
-            <ul>
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Work</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+        <div class="nav-actions">
+            <nav>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Work</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+                <i class="fas fa-sun" id="theme-icon"></i>
+            </button>
+        </div>
     </header>
 
     <main>
@@ -876,8 +1036,8 @@
                 <div class="about-text reveal">
                     <p>
                         Hello! I'm Hemanth, a passionate Web Developer focused on building intelligent, AI-powered web
-                        applications. Currently pursuing a BCA degree, I specialize in creating modern, responsive, and
-                        user-centric digital experiences.
+                        applications. I specialize in creating modern, responsive, and user-centric digital
+                        experiences.
                     </p>
                     <p>
                         My work centers around integrating Artificial Intelligence into web development to go beyond
@@ -917,7 +1077,7 @@
                             <div class="skill-tag"><i class="fab fa-git-alt" style="color: #F05032;"></i> Git</div>
                             <div class="skill-tag"><i class="fas fa-fire" style="color: #FFA000;"></i> Firebase</div>
                             <div class="skill-tag"><i class="fas fa-database" style="color: #3ECF8E;"></i> Supabase</div>
-                            <div class="skill-tag"><i class="fas fa-triangle-exclamation" style="color: #f8fafc; font-size: 0.75rem;"></i> Vercel</div>
+                            <div class="skill-tag"><i class="fas fa-triangle-exclamation" style="color: var(--vercel-icon-color); font-size: 0.75rem;"></i> Vercel</div>
                         </div>
                     </div>
                     <div class="skills-group">
@@ -940,14 +1100,16 @@
 
             <div class="project-card reveal">
                 <!-- Image Area / Mockup -->
-                <div class="project-image-container" style="padding: 0; background: #050505;">
-                    <img src="resume-forge-logo.png" alt="Resume Forge Logo"
-                        style="width: 100%; height: 100%; object-fit: contain; padding: 2rem;">
+                <div class="project-image-container">
+                    <div class="app-mockup app-mockup--image">
+                        <img src="resume-forge-logo.png" alt="Resume Forge Logo" class="project-logo-img">
+                    </div>
                 </div>
 
                 <!-- Content Area -->
                 <div class="project-content">
                     <h3 class="project-title">AI Resume Builder</h3>
+                    <div class="project-subtitle">AI-Powered Resume &amp; Portfolio Builder</div>
                     <p class="project-desc">
                         A modern, AI-powered web application that helps users generate professional, ATS-friendly
                         resumes and dynamic portfolios instantly.
@@ -984,9 +1146,9 @@
 
             <div class="project-card reveal">
                 <!-- Image Area / Brand Card -->
-                <div class="project-image-container" style="background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.14), #050505 70%);">
-                    <div class="app-mockup" style="background: rgba(24, 24, 27, 0.85);">
-                        <div class="app-icon" style="color: var(--accent-color); background: rgba(56, 189, 248, 0.12);">
+                <div class="project-image-container">
+                    <div class="app-mockup">
+                        <div class="app-icon">
                             <i class="fas fa-microphone-lines"></i>
                         </div>
                         <h4 style="font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.3rem;">PrepPulse</h4>
@@ -1066,6 +1228,41 @@
     <script>
         // Set dynamic year in footer
         document.getElementById('year').textContent = new Date().getFullYear();
+
+        // --- Light / Dark Theme Toggle ---
+        (function () {
+            const root = document.documentElement;
+            const toggleBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+
+            function updateToggleUI(theme) {
+                if (theme === 'light') {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    toggleBtn.setAttribute('aria-label', 'Switch to dark mode');
+                    toggleBtn.setAttribute('title', 'Switch to dark mode');
+                } else {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    toggleBtn.setAttribute('aria-label', 'Switch to light mode');
+                    toggleBtn.setAttribute('title', 'Switch to light mode');
+                }
+            }
+
+            const currentTheme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            updateToggleUI(currentTheme);
+
+            toggleBtn.addEventListener('click', function () {
+                const nextTheme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                root.setAttribute('data-theme', nextTheme);
+                try {
+                    localStorage.setItem('theme', nextTheme);
+                } catch (e) {
+                    // Ignore storage errors (e.g. restricted browsing contexts)
+                }
+                updateToggleUI(nextTheme);
+            });
+        })();
 
         // --- Typing Animation Script ---
         const typingText = document.querySelector('.typing-text');
